@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield — Cybersecurity Awareness Game</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== SCREEN 1: AUTH SCREEN (Login/Register) ========== -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-container">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i>
+        <h1>CyberShield</h1>
+        <p>Learn. Defend. Protect.</p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <h2>Login</h2>
+        <input type="email" id="login-email" placeholder="Email" class="form-control mb-3">
+        <input type="password" id="login-password" placeholder="Password" class="form-control mb-3">
+        <button onclick="loginUser()" class="btn btn-primary w-100">Login</button>
+        <p class="mt-3 text-center">No account? <a href="#" onclick="toggleForm()">Register here</a></p>
+      </div>
+
+      <!-- Register Form (hidden by default) -->
+      <div id="register-form" class="auth-form" style="display:none;">
+        <h2>Register</h2>
+        <input type="text" id="reg-username" placeholder="Username" class="form-control mb-3">
+        <input type="email" id="reg-email" placeholder="Email" class="form-control mb-3">
+        <input type="password" id="reg-password" placeholder="Password" class="form-control mb-3">
+        <button onclick="registerUser()" class="btn btn-success w-100">Create Account</button>
+        <p class="mt-3 text-center">Have account? <a href="#" onclick="toggleForm()">Login here</a></p>
+      </div>
+
+      <div id="auth-message" class="mt-3 text-center text-danger"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 2: GAME LOBBY ========== -->
+  <div id="lobby-screen" class="screen">
+    <!-- Top Navigation -->
+    <nav class="game-nav">
+      <div class="player-info">
+        <i class="fas fa-user-circle"></i>
+        <span id="player-name">Player</span>
+        <span class="badge bg-warning ms-2" id="player-score">0 pts</span>
+      </div>
+      <button onclick="logoutUser()" class="btn btn-outline-light btn-sm">Logout</button>
+    </nav>
+
+    <!-- Welcome Banner -->
+    <div class="lobby-header">
+      <h2>Choose Your Challenge</h2>
+      <p>Complete challenges to earn points and badges</p>
+    </div>
+
+    <!-- Challenge Cards -->
+    <div class="challenges-grid">
+
+     <div class="challenge-card" onclick="loadQuiz('easy'); loadScreen('quiz-screen')">
+  <div class="card-icon"><i class="fas fa-star"></i></div>
+  <h3>Easy Quiz</h3>
+  <p>Beginner level cybersecurity questions</p>
+  <span class="points-badge">+10 pts per question</span>
+</div>
+
+
+<div class="challenge-card" onclick="loadQuiz('medium'); loadScreen('quiz-screen')">
+  <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+  <h3>Medium Quiz</h3>
+  <p>Intermediate cybersecurity questions</p>
+  <span class="points-badge">+10 pts per question</span>
+</div>
+
+
+<div class="challenge-card" onclick="loadQuiz('hard'); loadScreen('quiz-screen')">
+  <div class="card-icon"><i class="fas fa-skull-crossbones"></i></div>
+  <h3>Difficult Quiz</h3>
+  <p>Advanced cybersecurity questions</p>
+  <span class="points-badge">+10 pts per question</span>
+</div>
+
+      <div class="challenge-card" onclick="loadScreen('phishing-screen')">
+        <div class="card-icon"><i class="fas fa-fish"></i></div>
+        <h3>Spot the Phish</h3>
+        <p>Identify real vs. fake phishing emails</p>
+        <span class="points-badge">+25 pts per email</span>
+      </div>
+
+      <div class="challenge-card" onclick="loadScreen('password-screen')">
+        <div class="card-icon"><i class="fas fa-lock"></i></div>
+        <h3>Password Fortress</h3>
+        <p>Test and improve your password strength</p>
+        <span class="points-badge">+20 pts</span>
+      </div>
+
+      <div class="challenge-card" onclick="loadScreen('scenario-screen')">
+        <div class="card-icon"><i class="fas fa-theater-masks"></i></div>
+        <h3>Social Engineering Trap</h3>
+        <p>Make the right decision in real-world situations</p>
+        <span class="points-badge">+30 pts per scenario</span>
+      </div>
+
+      <div class="challenge-card" onclick="loadScreen('leaderboard-screen')">
+        <div class="card-icon"><i class="fas fa-trophy"></i></div>
+        <h3>Leaderboard</h3>
+        <p>See how you rank against other players</p>
+        <span class="points-badge">Top 10</span>
+      </div>
+
+    </div>
+
+    <!-- Badges Section -->
+    <div class="badges-section">
+      <h3>Your Badges</h3>
+      <div id="badges-display"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 3: QUIZ SCREEN ========== -->
+  <div id="quiz-screen" class="screen">
+    <div class="screen-header">
+      <button onclick="loadScreen('lobby-screen')" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <h2>Security Quiz</h2>
+      <span id="quiz-progress">Question 1 of 10</span>
+    </div>
+
+    <div class="quiz-container">
+      <div class="question-box">
+        <h3 id="question-text">Loading question...</h3>
+      </div>
+      <div id="options-container" class="options-grid"></div>
+      <div id="quiz-feedback" class="feedback-box" style="display:none;"></div>
+      <button id="next-btn" onclick="nextQuestion()" class="btn btn-primary mt-3" style="display:none;">
+        Next Question
+      </button>
+    </div>
+
+    <div class="quiz-score-bar">
+      <span>Score: <strong id="quiz-score">0</strong></span>
+      <div class="progress">
+        <div id="quiz-progress-bar" class="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 4: PHISHING SCREEN ========== -->
+  <div id="phishing-screen" class="screen">
+    <div class="screen-header">
+      <button onclick="loadScreen('lobby-screen')" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <h2>Spot the Phish</h2>
+      <span id="phishing-count">Email 1 of 5</span>
+    </div>
+
+    <div class="email-simulator">
+      <div class="email-header">
+        <p><strong>From:</strong> <span id="email-sender"></span></p>
+        <p><strong>Subject:</strong> <span id="email-subject"></span></p>
+        <p><strong>To:</strong> you@company.com</p>
+      </div>
+      <div class="email-body" id="email-body"></div>
+
+      <div class="email-actions">
+        <button onclick="judgeEmail('phishing')" class="btn btn-danger">
+          <i class="fas fa-exclamation-triangle"></i> Mark as Phishing
+        </button>
+        <button onclick="judgeEmail('legitimate')" class="btn btn-success">
+          <i class="fas fa-check"></i> Mark as Legitimate
+        </button>
+      </div>
+
+      <div id="phishing-feedback" class="feedback-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 5: PASSWORD CHECKER SCREEN ========== -->
+  <div id="password-screen" class="screen">
+    <div class="screen-header">
+      <button onclick="loadScreen('lobby-screen')" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <h2>Password Fortress</h2>
+    </div>
+
+    <div class="password-container">
+      <div class="password-input-area">
+        <label>Enter a password to test:</label>
+        <div class="input-group mt-2">
+          <input type="password" id="password-input" class="form-control"
+                 placeholder="Type your password here..." oninput="analyzePassword()">
+          <button class="btn btn-outline-secondary" onclick="togglePasswordVisibility()">
+            <i class="fas fa-eye" id="eye-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strength Meter -->
+      <div class="strength-meter mt-3">
+        <label>Password Strength:</label>
+        <div class="progress mt-1">
+          <div id="strength-bar" class="progress-bar" style="width:0%"></div>
+        </div>
+        <span id="strength-label" class="strength-text">Enter a password above</span>
+      </div>
+
+      <!-- Analysis Results -->
+      <div id="password-analysis" class="analysis-box mt-3"></div>
+
+      <!-- Have I Been Pwned Check -->
+      <div class="breach-check mt-3">
+        <button onclick="checkPasswordBreach()" class="btn btn-warning w-100">
+          <i class="fas fa-search"></i> Check if Password was Breached
+        </button>
+        <div id="breach-result" class="mt-2"></div>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="password-tips mt-4">
+        <h4><i class="fas fa-lightbulb"></i> Tips for Strong Passwords</h4>
+        <ul>
+          <li>Use at least 12 characters</li>
+          <li>Mix uppercase, lowercase, numbers and symbols</li>
+          <li>Never use your name, birthday, or common words</li>
+          <li>Use a different password for every account</li>
+          <li>Consider using a password manager</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 6: SCENARIO SCREEN ========== -->
+  <div id="scenario-screen" class="screen">
+    <div class="screen-header">
+      <button onclick="loadScreen('lobby-screen')" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <h2>Social Engineering Trap</h2>
+      <span id="scenario-count">Scenario 1 of 5</span>
+    </div>
+
+    <div class="scenario-container">
+      <div class="scenario-icon" id="scenario-icon"></div>
+      <div class="scenario-box">
+        <h3 id="scenario-title"></h3>
+        <p id="scenario-description"></p>
+      </div>
+      <div id="scenario-options" class="scenario-options-grid"></div>
+      <div id="scenario-feedback" class="feedback-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 7: LEADERBOARD SCREEN ========== -->
+  <div id="leaderboard-screen" class="screen">
+    <div class="screen-header">
+      <button onclick="loadScreen('lobby-screen')" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+    </div>
+
+    <div class="leaderboard-container">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Score</th>
+            <th>Badges</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="4">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Our Game Scripts (load as modules) -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/phishing.js"></script>
+  <script type="module" src="js/password-checker.js"></script>
+  <script type="module" src="js/scenarios.js"></script>
+  <script type="module" src="js/leaderboard.js"></script>
+</body>
+</html>

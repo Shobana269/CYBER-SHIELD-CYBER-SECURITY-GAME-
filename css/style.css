@@ -1,0 +1,480 @@
+/* ============================
+   GLOBAL STYLES
+   ============================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0a0e1a;
+  color: #e0e6f0;
+  min-height: 100vh;
+}
+
+/* Screen management — only one screen visible at a time */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ============================
+   AUTH SCREEN
+   ============================ */
+#auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0e1a, #1a2744);
+}
+
+.auth-container {
+  background: #111827;
+  border: 1px solid #2563eb;
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.2);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo i {
+  font-size: 3rem;
+  color: #2563eb;
+}
+
+.logo h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-top: 10px;
+}
+
+.logo p {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* ============================
+   GAME NAVIGATION
+   ============================ */
+.game-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111827;
+  padding: 15px 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 1px solid #1e3a5f;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.player-info i {
+  font-size: 1.5rem;
+  color: #60a5fa;
+}
+
+/* ============================
+   LOBBY & CHALLENGE CARDS
+   ============================ */
+.lobby-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.lobby-header h2 {
+  font-size: 1.8rem;
+  color: #60a5fa;
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.challenge-card {
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 16px;
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.challenge-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: #2563eb;
+  margin-bottom: 15px;
+}
+
+.challenge-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #e0e6f0;
+}
+
+.challenge-card p {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  margin-bottom: 15px;
+}
+
+.points-badge {
+  background: #1e3a5f;
+  color: #60a5fa;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+/* ============================
+   SCREEN HEADER
+   ============================ */
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.screen-header h2 {
+  flex: 1;
+  font-size: 1.5rem;
+  color: #60a5fa;
+}
+
+.btn-back {
+  background: #1e3a5f;
+  color: #e0e6f0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+/* ============================
+   QUIZ STYLES
+   ============================ */
+.quiz-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.question-box {
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.question-box h3 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option-btn {
+  background: #111827;
+  border: 1px solid #2563eb;
+  color: #e0e6f0;
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.option-btn:hover {
+  background: #1e3a5f;
+}
+
+.option-btn.correct {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.option-btn.wrong {
+  background: #450a0a;
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* ============================
+   FEEDBACK BOX
+   ============================ */
+.feedback-box {
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.feedback-box.correct {
+  background: #064e3b;
+  border: 1px solid #10b981;
+  color: #6ee7b7;
+}
+
+.feedback-box.wrong {
+  background: #450a0a;
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+/* ============================
+   EMAIL SIMULATOR
+   ============================ */
+.email-simulator {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.email-header {
+  background: #1e2d3d;
+  padding: 20px;
+  border-bottom: 1px solid #1e3a5f;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.email-body {
+  padding: 25px;
+  min-height: 200px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #d1d5db;
+}
+
+.email-actions {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border-top: 1px solid #1e3a5f;
+}
+
+.email-actions .btn {
+  flex: 1;
+  padding: 12px;
+}
+
+/* ============================
+   PASSWORD CHECKER
+   ============================ */
+.password-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.strength-text {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  display: block;
+}
+
+.analysis-box {
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.analysis-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.analysis-item .pass {
+  color: #10b981;
+}
+
+.analysis-item .fail {
+  color: #ef4444;
+}
+
+.password-tips {
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.password-tips ul {
+  padding-left: 20px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  line-height: 2;
+}
+
+/* ============================
+   SCENARIO STYLES
+   ============================ */
+.scenario-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.scenario-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.scenario-box {
+  background: #111827;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.scenario-box h3 {
+  color: #60a5fa;
+  margin-bottom: 10px;
+}
+
+.scenario-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scenario-option-btn {
+  background: #111827;
+  border: 1px solid #2563eb;
+  color: #e0e6f0;
+  padding: 15px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.scenario-option-btn:hover {
+  background: #1e3a5f;
+}
+
+/* ============================
+   LEADERBOARD
+   ============================ */
+.leaderboard-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111827;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.leaderboard-table th {
+  background: #1e3a5f;
+  padding: 15px;
+  text-align: left;
+  color: #60a5fa;
+  font-size: 0.9rem;
+}
+
+.leaderboard-table td {
+  padding: 15px;
+  border-bottom: 1px solid #1e3a5f;
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+.leaderboard-table tr:nth-child(1) td { color: #fbbf24; font-weight: bold; }
+.leaderboard-table tr:nth-child(2) td { color: #9ca3af; }
+.leaderboard-table tr:nth-child(3) td { color: #b45309; }
+
+/* ============================
+   BADGES
+   ============================ */
+.badges-section {
+  margin-top: 20px;
+}
+
+.badges-section h3 {
+  color: #60a5fa;
+  margin-bottom: 15px;
+}
+
+#badges-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge-item {
+  background: #1e3a5f;
+  border: 1px solid #2563eb;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  color: #93c5fd;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 576px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .email-actions {
+    flex-direction: column;
+  }
+
+  .challenges-grid {
+    grid-template-columns: 1fr;
+  }
+}
